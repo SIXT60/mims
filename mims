@@ -1,0 +1,65 @@
+-- Create ScreenGui
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "ScriptPopupUI"
+screenGui.Parent = playerGui
+
+-- Main Frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 400, 0, 150)
+frame.Position = UDim2.new(0.5, -200, 0.5, -75)
+frame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+frame.Active = true
+frame.Draggable = true
+
+-- Close Button
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 30, 0, 30)
+closeButton.Position = UDim2.new(1, -35, 0, 5)
+closeButton.Text = "X"
+closeButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.Parent = frame
+
+closeButton.MouseButton1Click:Connect(function()
+    screenGui:Destroy()
+end)
+
+-- Non-editable TextBox
+local textBox = Instance.new("TextBox")
+textBox.Size = UDim2.new(0, 350, 0, 60)
+textBox.Position = UDim2.new(0, 25, 0, 40)
+textBox.Text = "https://work.ink/2a0Q/central-streets-script" -- Your link
+textBox.TextWrapped = true
+textBox.ClearTextOnFocus = false
+textBox.TextEditable = false
+textBox.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+textBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+textBox.Parent = frame
+
+-- Copy Button
+local copyButton = Instance.new("TextButton")
+copyButton.Size = UDim2.new(0, 100, 0, 30)
+copyButton.Position = UDim2.new(0.5, -50, 0, 110)
+copyButton.Text = "Copy"
+copyButton.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+copyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+copyButton.Parent = frame
+
+copyButton.MouseButton1Click:Connect(function()
+    setclipboard(textBox.Text)
+end)
+
+-- Description Label
+local descLabel = Instance.new("TextLabel")
+descLabel.Size = UDim2.new(0, 400, 0, 20)
+descLabel.Position = UDim2.new(0, 0, 1, -20)
+descLabel.Text = "Quickly complete this super shot work inc for the script"
+descLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+descLabel.BackgroundTransparency = 1
+descLabel.TextScaled = true
+descLabel.Parent = frame
